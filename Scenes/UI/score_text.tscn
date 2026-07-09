@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://cqhgw4kjxqnvl"]
+
+[ext_resource type="Script" uid="uid://c3bb6fs2786aj" path="res://Scripts/UI/ScoreText.cs" id="1_fhbd7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_elwyo"]
+font_size = 32
+
+[node name="ScoreText" type="Label"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -1020.0
+offset_top = -24.0
+offset_right = -899.0
+offset_bottom = 21.0
+grow_horizontal = 2
+pivot_offset = Vector2(60, 24)
+size_flags_horizontal = 4
+text = "Score: 0"
+label_settings = SubResource("LabelSettings_elwyo")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("1_fhbd7")

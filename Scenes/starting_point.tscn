@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://c1n6fpfe8q6uj"]
+
+[ext_resource type="Script" uid="uid://dnqwl1sr74xyx" path="res://Scripts/StartingPoint.cs" id="1_0j641"]
+[ext_resource type="Texture2D" uid="uid://btl8jl51gl6mf" path="res://Assets/ShieldShip.png" id="1_iq6wo"]
+
+[node name="StartingPoint" type="Node2D" node_paths=PackedStringArray("PlayerPoint")]
+script = ExtResource("1_0j641")
+PlayerPoint = NodePath("PlayerPoint")
+
+[node name="PlayerPoint" type="Node2D" parent="."]
+position = Vector2(0, -35)
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerPoint"]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_iq6wo")

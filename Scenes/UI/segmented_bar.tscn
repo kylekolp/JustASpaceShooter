@@ -1,0 +1,119 @@
+[gd_scene load_steps=10 format=3 uid="uid://bjkddj4jcrjkb"]
+
+[ext_resource type="Script" uid="uid://6s4qk3cfvn7e" path="res://addons/segmented_bar/examples/bar_interface.gd" id="1_ffnni"]
+[ext_resource type="Script" uid="uid://vovnwiyubxer" path="res://Scripts/UI/SegmentedBar.cs" id="1_qqtlk"]
+[ext_resource type="Texture2D" uid="uid://3prn7hf37xb0" path="res://Assets/ui/soundbarBackgroundYellow.png" id="2_qocit"]
+[ext_resource type="Script" uid="uid://bfpdgmweevwii" path="res://addons/segmented_bar/segmented_bar.gd" id="3_qocit"]
+[ext_resource type="Texture2D" uid="uid://difoo7xg05kd6" path="res://Assets/ui/soundbarBackgroundGray.png" id="3_qqtlk"]
+[ext_resource type="Texture2D" uid="uid://764dshn7kexj" path="res://Assets/ui/sound-bar-fill-segment-extra-large.png" id="4_qqtlk"]
+
+[sub_resource type="Animation" id="Animation_3838c"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bar/SegmentedBar:foreground_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0.903879, 0.5912438, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Bar/SegmentedBar:value")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [25.0]
+}
+
+[sub_resource type="Animation" id="Animation_lqewx"]
+resource_name = "Reloading"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bar/SegmentedBar:foreground_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1.345, 0.705, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Bar/SegmentedBar:value")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 25.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x4dnk"]
+_data = {
+&"RESET": SubResource("Animation_3838c"),
+&"Reloading": SubResource("Animation_lqewx")
+}
+
+[node name="SegmentBar" type="Control" node_paths=PackedStringArray("gdSegmentBar", "animPlayer")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1568.0
+offset_bottom = 124.0
+script = ExtResource("1_qqtlk")
+gdSegmentBar = NodePath("Bar/SegmentedBar")
+animPlayer = NodePath("AnimationPlayer")
+
+[node name="Bar" type="MarginContainer" parent="."]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 0
+offset_left = -24.88
+offset_right = 1543.12
+offset_bottom = 124.0
+rotation = -1.5707964
+scale = Vector2(0.4, 0.4)
+script = ExtResource("1_ffnni")
+metadata/_custom_type_script = "uid://6s4qk3cfvn7e"
+
+[node name="SoundbarBackgroundYellow" type="Sprite2D" parent="Bar"]
+visible = false
+modulate = Color(1, 1, 1, 0.5686275)
+position = Vector2(784.125, 62.000004)
+scale = Vector2(1.0330188, 1.1451613)
+texture = ExtResource("2_qocit")
+
+[node name="TextureRect" type="TextureRect" parent="Bar"]
+layout_mode = 2
+texture = ExtResource("3_qqtlk")
+
+[node name="SegmentedBar" type="HBoxContainer" parent="Bar"]
+layout_mode = 2
+theme_override_constants/separation = -18
+script = ExtResource("3_qocit")
+foreground_color = Color(0, 0.903879, 0.5912438, 1)
+max_value = 25.0
+value = 25.0
+segment_texture = ExtResource("4_qqtlk")
+total_segments = 25
+seperation = -18
+metadata/_custom_type_script = "uid://bfpdgmweevwii"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_x4dnk")
+}
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

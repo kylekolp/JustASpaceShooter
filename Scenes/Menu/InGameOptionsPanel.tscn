@@ -1,0 +1,131 @@
+[gd_scene load_steps=7 format=3 uid="uid://uf5l4nfyohqo"]
+
+[ext_resource type="Script" uid="uid://kvf7glranoao" path="res://Scripts/Menu/InGameOptionsPanel.cs" id="1_qukcy"]
+[ext_resource type="PackedScene" uid="uid://dt3kq00ygoibm" path="res://Scenes/Menu/OptionsPanel.tscn" id="2_xutnn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_738l8"]
+bg_color = Color(18.892157, 18.892157, 18.892157, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0dtpe"]
+bg_color = Color(0.35906905, 0.35906908, 0.35906896, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0xdqj"]
+bg_color = Color(0.7413847, 0.7413847, 0.7413844, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ml8vj"]
+
+[node name="InGameOptionsPanel" type="Panel" node_paths=PackedStringArray("title", "buttonControls", "optionsPanel")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -507.88635
+offset_top = -347.0
+offset_right = 507.88635
+offset_bottom = 417.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qukcy")
+title = NodePath("Title")
+buttonControls = NodePath("MenuButtons")
+optionsPanel = NodePath("OptionsPanel")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 24.0
+offset_bottom = 157.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 64
+text = "Paused"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButtons" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -273.08472
+offset_top = -145.0
+offset_right = 273.08472
+offset_bottom = 241.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 44
+
+[node name="Resume" type="Button" parent="MenuButtons"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_738l8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0dtpe")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0xdqj")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ml8vj")
+text = "Resume
+"
+
+[node name="OptionsButton" type="Button" parent="MenuButtons"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_738l8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0dtpe")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0xdqj")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ml8vj")
+text = "Options"
+
+[node name="MainMenuButton" type="Button" parent="MenuButtons"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_738l8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0dtpe")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0xdqj")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ml8vj")
+text = "Main Menu"
+
+[node name="OptionsPanel" parent="." node_paths=PackedStringArray("parentMenuButtons", "parentMenuTitle") instance=ExtResource("2_xutnn")]
+layout_mode = 1
+offset_top = -382.0
+offset_bottom = 382.0
+parentMenuButtons = NodePath("../MenuButtons")
+parentMenuTitle = NodePath("../Title")
+
+[connection signal="pressed" from="MenuButtons/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="MenuButtons/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="MenuButtons/MainMenuButton" to="." method="_on_main_menu_button_pressed"]

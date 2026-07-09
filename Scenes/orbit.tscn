@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://d0lbl4c1gj4ps"]
+
+[ext_resource type="Script" uid="uid://bab7edxtwriyf" path="res://Scripts/Orbit.cs" id="1_t7fpp"]
+
+[node name="Orbit" type="Node2D"]
+script = ExtResource("1_t7fpp")

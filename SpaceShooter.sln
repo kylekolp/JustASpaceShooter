@@ -1,0 +1,19 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpaceShooter", "SpaceShooter.csproj", "{D7D8720B-8D73-4622-8BF0-68B3D35488CA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+	Debug|Any CPU = Debug|Any CPU
+	ExportDebug|Any CPU = ExportDebug|Any CPU
+	ExportRelease|Any CPU = ExportRelease|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D7D8720B-8D73-4622-8BF0-68B3D35488CA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D7D8720B-8D73-4622-8BF0-68B3D35488CA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D7D8720B-8D73-4622-8BF0-68B3D35488CA}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
+		{D7D8720B-8D73-4622-8BF0-68B3D35488CA}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
+		{D7D8720B-8D73-4622-8BF0-68B3D35488CA}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
+		{D7D8720B-8D73-4622-8BF0-68B3D35488CA}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
+	EndGlobalSection
+EndGlobal

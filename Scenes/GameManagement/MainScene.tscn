@@ -1,0 +1,207 @@
+[gd_scene load_steps=36 format=3 uid="uid://dv48or1u4eeq5"]
+
+[ext_resource type="Texture2D" uid="uid://cyhfwc8otbqxw" path="res://Assets/SpaceBackground.png" id="1_fby5d"]
+[ext_resource type="Texture2D" uid="uid://y8f8mxpjc6kt" path="res://Assets/Planet.png" id="2_vxyik"]
+[ext_resource type="Texture2D" uid="uid://c35l6qoaobgt3" path="res://Assets/Shield.png" id="3_fkeoe"]
+[ext_resource type="PackedScene" uid="uid://bi0u148ebsrsc" path="res://Scenes/Planet.tscn" id="4_7bmxw"]
+[ext_resource type="PackedScene" uid="uid://dtocenvrqx8m" path="res://Scenes/planet_shield.tscn" id="5_ptwf2"]
+[ext_resource type="PackedScene" uid="uid://bty4omeqd07x8" path="res://Scenes/UI/planet_health_bar_2.tscn" id="6_n5jtl"]
+[ext_resource type="PackedScene" uid="uid://d0lbl4c1gj4ps" path="res://Scenes/orbit.tscn" id="7_rb3f2"]
+[ext_resource type="PackedScene" uid="uid://baxssyynw102u" path="res://Scenes/player.tscn" id="8_0coaq"]
+[ext_resource type="PackedScene" uid="uid://dm80pihx760kd" path="res://Scenes/Weapons/weapon_range_standard.tscn" id="9_8vq10"]
+[ext_resource type="PackedScene" uid="uid://dqw7xneux7p6q" path="res://Scenes/Weapons/weapon_melee.tscn" id="10_owdtj"]
+[ext_resource type="PackedScene" uid="uid://b3nu7ryyp673x" path="res://Scenes/UI/AmmoBars.tscn" id="11_nvf4p"]
+[ext_resource type="PackedScene" uid="uid://b4sns780seu0v" path="res://Scenes/UI/segmented_bar_player_health.tscn" id="12_dyroa"]
+[ext_resource type="PackedScene" uid="uid://c54cm0dgmayf4" path="res://Scenes/UI/PlayerLives.tscn" id="13_482ik"]
+[ext_resource type="PackedScene" uid="uid://r17jlww665vs" path="res://Scenes/Enemies/EnemyManager.tscn" id="14_110dt"]
+[ext_resource type="PackedScene" uid="uid://ddg1hnj4f0gmw" path="res://Scenes/Enemies/EnemyDirector.tscn" id="14_fby5d"]
+[ext_resource type="PackedScene" uid="uid://cqhgw4kjxqnvl" path="res://Scenes/UI/score_text.tscn" id="14_ss2s2"]
+[ext_resource type="PackedScene" uid="uid://uf5l4nfyohqo" path="res://Scenes/Menu/InGameOptionsPanel.tscn" id="15_43i1g"]
+[ext_resource type="Resource" uid="uid://boea5lkxeetn7" path="res://Resources/EnemyCards/StandardShip.tres" id="15_fcecq"]
+[ext_resource type="Resource" uid="uid://bv2m1mddq5syu" path="res://Resources/EnemyCards/StandardShip_Elite_1.tres" id="16_110dt"]
+[ext_resource type="Resource" uid="uid://c44hc60ccw4mb" path="res://Resources/EnemyCards/StandardShip_Elite_2.tres" id="17_ss2s2"]
+[ext_resource type="Resource" uid="uid://b1gsxv00c8q7u" path="res://Resources/EnemyCards/StandardShip_Elite_3.tres" id="18_43i1g"]
+[ext_resource type="Resource" uid="uid://c2prq46gtberr" path="res://Resources/EnemyCards/SpikeShip.tres" id="19_6gqm6"]
+[ext_resource type="Resource" uid="uid://cqokanpdfs2m6" path="res://Resources/EnemyCards/SpikeShip_Elite_1.tres" id="20_tjcdi"]
+[ext_resource type="Resource" uid="uid://b6igea44dad7k" path="res://Resources/EnemyCards/SpikeShip_Elite_2.tres" id="21_6kkur"]
+[ext_resource type="Resource" uid="uid://cjtulhdv8uyhg" path="res://Resources/EnemyCards/SpikeShip_Elite_3.tres" id="22_1opdv"]
+[ext_resource type="Resource" uid="uid://2em6ab8dc5ku" path="res://Resources/EnemyCards/ShooterShip.tres" id="23_kwuur"]
+[ext_resource type="Resource" uid="uid://b5cfcyket14cp" path="res://Resources/EnemyCards/ShooterShip_Elite_1.tres" id="24_g38bf"]
+[ext_resource type="Resource" uid="uid://bgpl0ghddufya" path="res://Resources/EnemyCards/ShooterShip_Elite_2.tres" id="25_8luv2"]
+[ext_resource type="Resource" uid="uid://bglkh34xv88gq" path="res://Resources/EnemyCards/ShooterShip_Elite_3.tres" id="26_aiyvw"]
+[ext_resource type="Resource" uid="uid://dt8kod8m1r65n" path="res://Resources/EnemyCards/ShieldShip.tres" id="27_wlufd"]
+[ext_resource type="Resource" uid="uid://cfqor13d6x4y4" path="res://Resources/EnemyCards/ShieldShip_Elite_1.tres" id="28_ukmib"]
+[ext_resource type="Resource" uid="uid://d28w8htc6gqwu" path="res://Resources/EnemyCards/ShieldShip_Elite_2.tres" id="29_yt7cl"]
+[ext_resource type="Resource" uid="uid://c6cunmn0qs101" path="res://Resources/EnemyCards/ShieldShip_Elite_3.tres" id="30_csjfr"]
+[ext_resource type="AudioStream" uid="uid://b7f27d0trmu50" path="res://Assets/Audio/Music/Jammin_Bread.mp3" id="34_tjcdi"]
+[ext_resource type="Script" uid="uid://3ici0chcxs2b" path="res://Scripts/Audio/MusicAudioControl.cs" id="35_6kkur"]
+
+[node name="MainScene" type="Node2D"]
+
+[node name="SpaceBackground" type="Sprite2D" parent="."]
+scale = Vector2(0.22037037, 0.22037037)
+texture = ExtResource("1_fby5d")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(4.775, 4.775)
+
+[node name="PlanetSprite" type="Sprite2D" parent="."]
+visible = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_vxyik")
+
+[node name="Shield" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.11764706)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_fkeoe")
+
+[node name="Planet" parent="." node_paths=PackedStringArray("planetBar", "planetShield") instance=ExtResource("4_7bmxw")]
+scale = Vector2(0.25, 0.25)
+planetBar = NodePath("PlanetHealthBar")
+planetShield = NodePath("PlanetShield")
+
+[node name="PlanetShield" parent="Planet" instance=ExtResource("5_ptwf2")]
+
+[node name="PlanetHealthBar" parent="Planet" instance=ExtResource("6_n5jtl")]
+totalHealth = 25.0
+
+[node name="Orbit" parent="." node_paths=PackedStringArray("player") instance=ExtResource("7_rb3f2")]
+player = NodePath("../CenterOfRotation/Player")
+orbitColor = Color(100.00648, 100.00648, 100.00648, 0.09803922)
+
+[node name="CenterOfRotation" type="Node2D" parent="."]
+
+[node name="Player" parent="CenterOfRotation" node_paths=PackedStringArray("centerOfRotation", "weapon_1", "weapon_2", "healthBar", "lifeBar", "score") instance=ExtResource("8_0coaq")]
+position = Vector2(0, -35)
+centerOfRotation = NodePath("..")
+weapon_1 = NodePath("Weapon_Range_Standard")
+weapon_2 = NodePath("Weapon_melee")
+ammoRegenMult = 6
+healthBar = NodePath("../../CanvasLayer/PlayerHealthBar")
+lifeBar = NodePath("../../CanvasLayer/PlayerLives")
+score = NodePath("../../CanvasLayer/ScoreText")
+
+[node name="Weapon_Range_Standard" parent="CenterOfRotation/Player" node_paths=PackedStringArray("SourceUser", "centerOfRotation", "ammoBarList") groups=["Player"] instance=ExtResource("9_8vq10")]
+SourceUser = NodePath("..")
+fireRate = 0.25
+maxAmmoCount = 25
+centerOfRotation = NodePath("../..")
+ammoBarList = NodePath("../../../CanvasLayer/AmmoBars")
+targetTypes = Array[StringName]([&"Enemy", &"Bullet"])
+
+[node name="Weapon_melee" parent="CenterOfRotation/Player" node_paths=PackedStringArray("SourceUser", "centerOfRotation", "ammoBarList") groups=["Player"] instance=ExtResource("10_owdtj")]
+SourceUser = NodePath("..")
+fireRate = 1.0
+maxAmmoCount = 10
+ammoCount = 5
+ammoUsage = 1
+centerOfRotation = NodePath("../..")
+ammoBarList = NodePath("../../../CanvasLayer/AmmoBars")
+ammoBarIndex = 1
+targetTypes = Array[StringName]([&"Enemy", &"Bullet"])
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="AmmoBars" parent="CanvasLayer" instance=ExtResource("11_nvf4p")]
+
+[node name="PlayerHealthBar" parent="CanvasLayer" instance=ExtResource("12_dyroa")]
+offset_left = 123.0
+offset_top = 26.0
+offset_right = 433.0
+offset_bottom = 77.0
+
+[node name="PlayerLives" parent="CanvasLayer" instance=ExtResource("13_482ik")]
+offset_left = 128.0
+offset_top = 96.0
+offset_right = 128.0
+offset_bottom = 96.0
+
+[node name="ScoreText" parent="CanvasLayer" instance=ExtResource("14_ss2s2")]
+offset_left = -832.0
+offset_top = 162.0
+offset_right = -711.0
+offset_bottom = 207.0
+
+[node name="InGameOptionsPanel" parent="CanvasLayer" node_paths=PackedStringArray("musicAudioControl") instance=ExtResource("15_43i1g")]
+offset_top = -382.0
+offset_bottom = 382.0
+musicAudioControl = NodePath("../../MusicAudioControl")
+
+[node name="EnemyManager" parent="." node_paths=PackedStringArray("directors") instance=ExtResource("14_110dt")]
+visible = false
+position = Vector2(-220, -130)
+directors = [NodePath("EnemyDirectorStart"), NodePath("EnemyDirector2"), NodePath("EnemyDirector3"), NodePath("EnemyDirector4"), NodePath("EnemyDirector6"), NodePath("EnemyDirector7")]
+
+[node name="EnemyDirectorStart" parent="EnemyManager" node_paths=PackedStringArray("attackPoint") instance=ExtResource("14_fby5d")]
+position = Vector2(220, 130)
+creditsReceivedPerWave = 9.0
+creditMultPerWave = 0.3
+attackPoint = NodePath("../../Planet")
+allCards = Array[Object]([ExtResource("15_fcecq"), ExtResource("19_6gqm6"), ExtResource("23_kwuur"), ExtResource("27_wlufd")])
+timeBetweenWavesInit = 12.0
+timeBetweenWavesMult = 0.015
+
+[node name="EnemyDirector2" parent="EnemyManager" node_paths=PackedStringArray("attackPoint") instance=ExtResource("14_fby5d")]
+position = Vector2(220, 130)
+creditsReceivedPerWave = 12.0
+creditMultPerWave = 0.35
+creditMultPerHeavyWave = 0.35
+attackPoint = NodePath("../../Planet")
+allCards = Array[Object]([ExtResource("15_fcecq"), ExtResource("16_110dt"), ExtResource("19_6gqm6"), ExtResource("20_tjcdi"), ExtResource("23_kwuur"), ExtResource("24_g38bf"), ExtResource("27_wlufd"), ExtResource("28_ukmib")])
+timeBetweenWavesInit = 12.0
+timeBetweenWavesMult = 0.01
+minimumRound = 11
+
+[node name="EnemyDirector3" parent="EnemyManager" node_paths=PackedStringArray("attackPoint") instance=ExtResource("14_fby5d")]
+position = Vector2(220, 130)
+creditsReceivedPerWave = 12.0
+creditMultPerHeavyWave = 0.4
+attackPoint = NodePath("../../Planet")
+allCards = Array[Object]([ExtResource("15_fcecq"), ExtResource("16_110dt"), ExtResource("17_ss2s2"), ExtResource("19_6gqm6"), ExtResource("20_tjcdi"), ExtResource("21_6kkur"), ExtResource("23_kwuur"), ExtResource("24_g38bf"), ExtResource("25_8luv2"), ExtResource("27_wlufd"), ExtResource("28_ukmib"), ExtResource("29_yt7cl")])
+timeBetweenWavesInit = 12.0
+timeBetweenWavesMult = 0.01
+minimumRound = 22
+
+[node name="EnemyDirector4" parent="EnemyManager" node_paths=PackedStringArray("attackPoint") instance=ExtResource("14_fby5d")]
+position = Vector2(220, 130)
+HeavyWaveCount = 8
+creditsReceivedPerWave = 8.0
+creditMultPerWave = 0.33
+creditMultPerHeavyWave = 0.33
+attackPoint = NodePath("../../Planet")
+allCards = Array[Object]([ExtResource("15_fcecq"), ExtResource("16_110dt"), ExtResource("17_ss2s2"), ExtResource("18_43i1g"), ExtResource("19_6gqm6"), ExtResource("20_tjcdi"), ExtResource("21_6kkur"), ExtResource("22_1opdv"), ExtResource("23_kwuur"), ExtResource("24_g38bf"), ExtResource("25_8luv2"), ExtResource("26_aiyvw"), ExtResource("27_wlufd"), ExtResource("28_ukmib"), ExtResource("29_yt7cl"), ExtResource("30_csjfr")])
+timeBetweenWavesInit = 10.0
+timeBetweenWavesMult = 0.1
+minimumRound = 33
+
+[node name="EnemyDirector6" parent="EnemyManager" node_paths=PackedStringArray("attackPoint") instance=ExtResource("14_fby5d")]
+position = Vector2(220, 130)
+HeavyWaveCount = 8
+creditsReceivedPerWave = 8.0
+creditMultPerWave = 0.35
+creditMultPerHeavyWave = 0.35
+attackPoint = NodePath("../../Planet")
+allCards = Array[Object]([ExtResource("17_ss2s2"), ExtResource("18_43i1g"), ExtResource("21_6kkur"), ExtResource("22_1opdv"), ExtResource("25_8luv2"), ExtResource("26_aiyvw"), ExtResource("29_yt7cl"), ExtResource("30_csjfr")])
+timeBetweenWavesInit = 8.0
+timeBetweenWavesMult = 0.0
+minimumRound = 40
+
+[node name="EnemyDirector7" parent="EnemyManager" node_paths=PackedStringArray("attackPoint") instance=ExtResource("14_fby5d")]
+position = Vector2(220, 130)
+HeavyWaveCount = 6
+creditsReceivedPerWave = 8.0
+creditMultPerWave = 0.5
+creditMultPerHeavyWave = 0.6
+attackPoint = NodePath("../../Planet")
+allCards = Array[Object]([ExtResource("18_43i1g"), ExtResource("22_1opdv"), ExtResource("26_aiyvw"), ExtResource("30_csjfr")])
+timeBetweenWavesInit = 8.0
+timeBetweenWavesMult = 0.0
+minimumRound = 50
+
+[node name="MusicAudioControl" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("34_tjcdi")
+autoplay = true
+bus = &"Music"
+script = ExtResource("35_6kkur")
+audioBusName = "Music"

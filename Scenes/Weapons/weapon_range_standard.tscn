@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://dm80pihx760kd"]
+
+[ext_resource type="Script" uid="uid://cdecaxsustvjn" path="res://Scripts/Weapons/WeaponBase.cs" id="1_k2v85"]
+[ext_resource type="PackedScene" uid="uid://b4rceqwo0xgo3" path="res://Scenes/Weapons/Bullets/BulletRange.tscn" id="2_v1lv1"]
+
+[node name="Weapon_Range_Standard" type="Node2D" node_paths=PackedStringArray("fireDelayTimer", "reloadTimer")]
+script = ExtResource("1_k2v85")
+damageTypes = PackedStringArray("RangeBase")
+bulletDamage = 1.0
+fireRate = 0.5
+bulletTravelSpeed = 150.0
+ammoCount = 10
+ammoUsage = 1
+fireDelayTimer = NodePath("FireDelayTimer")
+reloadTimer = NodePath("")
+bulletPacked_1 = ExtResource("2_v1lv1")
+
+[node name="FireDelayTimer" type="Timer" parent="."]
+one_shot = true

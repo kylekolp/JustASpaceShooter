@@ -1,0 +1,44 @@
+[gd_scene load_steps=4 format=3 uid="uid://baxssyynw102u"]
+
+[ext_resource type="Script" uid="uid://bf6qmcgaq7mnw" path="res://Scripts/Player.cs" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://ntxb0j5pfh6q" path="res://Assets/PlayerShip.png" id="1_v0iea"]
+[ext_resource type="Script" uid="uid://dtxa1k3sxcxko" path="res://Scripts/DamagableComponent.cs" id="3_6t5aa"]
+
+[node name="PlayerBody" type="CharacterBody2D" node_paths=PackedStringArray("weaponSwapTimer", "healthComponent") groups=["Player"]]
+scale = Vector2(0.15, 0.15)
+collision_layer = 0
+collision_mask = 0
+collision_priority = 10.0
+motion_mode = 1
+script = ExtResource("1_cvnsp")
+radialSpeed = 3.0
+verticalSpeed = 90.0
+weaponSwapTimer = NodePath("WeaponSwapTimer")
+healthComponent = NodePath("DamagableComponent")
+
+[node name="DamagableComponent" type="Node2D" parent="." node_paths=PackedStringArray("Actor")]
+script = ExtResource("3_6t5aa")
+Actor = NodePath("..")
+health = 12
+validDamageTypes = PackedStringArray("EnemyCollision", "RangeBase")
+metadata/_custom_type_script = "uid://dtxa1k3sxcxko"
+
+[node name="CollisionArea2D" type="Area2D" parent="." groups=["Player"]]
+collision_mask = 3
+
+[node name="PlayerCollisionPolygon" type="CollisionPolygon2D" parent="CollisionArea2D"]
+polygon = PackedVector2Array(0, -33.333332, 22.55, 28.272, 0, 17.423, -23.075, 28.827)
+
+[node name="PlayerShip" type="Sprite2D" parent="."]
+texture = ExtResource("1_v0iea")
+
+[node name="WeaponSwapTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="ReloadTimer" type="Timer" parent="."]
+wait_time = 6.0
+one_shot = true
+
+[node name="Player" type="Node2D" parent="."]
+
+[connection signal="body_entered" from="CollisionArea2D" to="." method="_on_collision_area_2d_body_entered"]

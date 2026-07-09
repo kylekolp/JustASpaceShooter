@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyCard" load_steps=6 format=3 uid="uid://c2prq46gtberr"]
+
+[ext_resource type="Script" uid="uid://bp5oel6jbq367" path="res://Scripts/Enemies/EnemyDirector/EnemyCard.cs" id="1_52k11"]
+[ext_resource type="Resource" uid="uid://cqokanpdfs2m6" path="res://Resources/EnemyCards/SpikeShip_Elite_1.tres" id="1_234av"]
+[ext_resource type="PackedScene" uid="uid://ci5jyl43dkkrg" path="res://Scenes/Enemies/EnemySpike/EnemySpike.tscn" id="1_wuawt"]
+[ext_resource type="Resource" uid="uid://b6igea44dad7k" path="res://Resources/EnemyCards/SpikeShip_Elite_2.tres" id="2_28rn5"]
+[ext_resource type="Resource" uid="uid://cjtulhdv8uyhg" path="res://Resources/EnemyCards/SpikeShip_Elite_3.tres" id="3_pajgw"]
+
+[resource]
+script = ExtResource("1_52k11")
+ShipScene = ExtResource("1_wuawt")
+Weight = 2.0
+Cost = 4.0
+EliteUnits = Array[Object]([ExtResource("1_234av"), ExtResource("2_28rn5"), ExtResource("3_pajgw")])
+metadata/_custom_type_script = "uid://bp5oel6jbq367"

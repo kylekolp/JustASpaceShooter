@@ -1,0 +1,15 @@
+CheckButton
+HSlider
+AudioStreamPlayer
+Label
+Panel
+Node2D
+Sprite2D
+VBoxContainer
+Button
+LineEdit      - Matches the "text" keyword.
+Timer
+CollisionShape2D
+Area2D
+CollisionPolygon2D
+TextureRect

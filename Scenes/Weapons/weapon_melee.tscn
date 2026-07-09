@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://dqw7xneux7p6q"]
+
+[ext_resource type="Script" uid="uid://cdecaxsustvjn" path="res://Scripts/Weapons/WeaponBase.cs" id="1_k2v85"]
+[ext_resource type="PackedScene" uid="uid://pmwujndlfwwk" path="res://Scenes/Weapons/Bullets/BulletMelee.tscn" id="2_8j3sx"]
+
+[node name="Weapon_melee" type="Node2D" node_paths=PackedStringArray("fireDelayTimer")]
+script = ExtResource("1_k2v85")
+damageTypes = PackedStringArray("Melee")
+bulletDamage = 10.0
+fireRate = 1.5
+ammoCount = 15
+ammoUsage = 3
+fireDelayTimer = NodePath("FireDelayTimer")
+bulletPacked_1 = ExtResource("2_8j3sx")
+
+[node name="FireDelayTimer" type="Timer" parent="."]
+one_shot = true

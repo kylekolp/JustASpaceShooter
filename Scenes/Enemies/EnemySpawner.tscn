@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://xugfh8ydygsv"]
+
+[ext_resource type="Script" uid="uid://cs2ynufhc7wes" path="res://Scripts/Enemies/EnemyDirector/EnemySpawner.cs" id="1_e3gdb"]
+[ext_resource type="PackedScene" uid="uid://duvkbbuiby4om" path="res://Scenes/Enemies/EnemySpawnPath.tscn" id="5_e3gdb"]
+
+[sub_resource type="Curve2D" id="Curve2D_d8wsl"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, -150, 0, 0, 0, 0, 38.822857, -144.88887, 0, 0, 0, 0, 75, -129.90381, 0, 0, 0, 0, 106.06602, -106.06602, 0, 0, 0, 0, 129.90382, -74.99999, 0, 0, 0, 0, 144.88887, -38.82286, 0, 0, 0, 0, 150, 6.5567083e-06, 0, 0, 0, 0, 144.88887, 38.822857, 0, 0, 0, 0, 129.90381, 75.00001, 0, 0, 0, 0, 106.06602, 106.06602, 0, 0, 0, 0, 75.00001, 129.90381, 0, 0, 0, 0, 38.82287, 144.88887, 0, 0, 0, 0, -1.3113417e-05, 150, 0, 0, 0, 0, -38.82286, 144.88887, 0, 0, 0, 0, -75, 129.90381, 0, 0, 0, 0, -106.06601, 106.066025, 0, 0, 0, 0, -129.90382, 74.999985, 0, 0, 0, 0, -144.88889, 38.82285, 0, 0, 0, 0, -150, -1.7887321e-06, 0, 0, 0, 0, -144.88887, -38.822853, 0, 0, 0, 0, -129.90382, -74.999985, 0, 0, 0, 0, -106.06603, -106.06601, 0, 0, 0, 0, -75.00003, -129.9038, 0, 0, 0, 0, -38.822826, -144.88889, 0, 0, 0, 0, 0, -150)
+}
+point_count = 25
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ns82i"]
+radius = 167.02695
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wvuoe"]
+radius = 134.45073
+
+[node name="EnemySpawner" type="Node2D" node_paths=PackedStringArray("SpawnPath", "LargerCollisionCircle", "SmallerCollisionCircle")]
+script = ExtResource("1_e3gdb")
+SpawnPath = NodePath("EnemySpawnPoints")
+LargerCollisionCircle = NodePath("LargerCollisionCircle")
+SmallerCollisionCircle = NodePath("SmallerCollisionCircle")
+
+[node name="EnemySpawnPoints" parent="." instance=ExtResource("5_e3gdb")]
+curve = SubResource("Curve2D_d8wsl")
+SIZE = 150
+NUM_POINTS = 24
+
+[node name="LargerCollisionCircle" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LargerCollisionCircle"]
+shape = SubResource("CircleShape2D_ns82i")
+
+[node name="SmallerCollisionCircle" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SmallerCollisionCircle"]
+shape = SubResource("CircleShape2D_wvuoe")

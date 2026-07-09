@@ -1,0 +1,17 @@
+E:\Filing Cabinet\Programming\Godot\Projects\space-shooter\.godot\mono\temp\bin\Debug\SpaceShooter.deps.json
+E:\Filing Cabinet\Programming\Godot\Projects\space-shooter\.godot\mono\temp\bin\Debug\SpaceShooter.runtimeconfig.json
+E:\Filing Cabinet\Programming\Godot\Projects\space-shooter\.godot\mono\temp\bin\Debug\SpaceShooter.dll
+E:\Filing Cabinet\Programming\Godot\Projects\space-shooter\.godot\mono\temp\bin\Debug\SpaceShooter.pdb
+E:\Filing Cabinet\Programming\Godot\Projects\space-shooter\.godot\mono\temp\bin\Debug\GodotSharp.dll
+E:\Filing Cabinet\Programming\Godot\Projects\space-shooter\.godot\mono\temp\bin\Debug\GodotSharpEditor.dll
+E:\Filing Cabinet\Programming\Godot\Projects\space-shooter\.godot\mono\temp\obj\Debug\SpaceShooter.csproj.AssemblyReference.cache
+E:\Filing Cabinet\Programming\Godot\Projects\space-shooter\.godot\mono\temp\obj\Debug\SpaceShooter.GeneratedMSBuildEditorConfig.editorconfig
+E:\Filing Cabinet\Programming\Godot\Projects\space-shooter\.godot\mono\temp\obj\Debug\SpaceShooter.AssemblyInfoInputs.cache
+E:\Filing Cabinet\Programming\Godot\Projects\space-shooter\.godot\mono\temp\obj\Debug\SpaceShooter.AssemblyInfo.cs
+E:\Filing Cabinet\Programming\Godot\Projects\space-shooter\.godot\mono\temp\obj\Debug\SpaceShooter.csproj.CoreCompileInputs.cache
+E:\Filing Cabinet\Programming\Godot\Projects\space-shooter\.godot\mono\temp\obj\Debug\SpaceSho.6D435337.Up2Date
+E:\Filing Cabinet\Programming\Godot\Projects\space-shooter\.godot\mono\temp\obj\Debug\SpaceShooter.dll
+E:\Filing Cabinet\Programming\Godot\Projects\space-shooter\.godot\mono\temp\obj\Debug\refint\SpaceShooter.dll
+E:\Filing Cabinet\Programming\Godot\Projects\space-shooter\.godot\mono\temp\obj\Debug\SpaceShooter.pdb
+E:\Filing Cabinet\Programming\Godot\Projects\space-shooter\.godot\mono\temp\obj\Debug\SpaceShooter.genruntimeconfig.cache
+E:\Filing Cabinet\Programming\Godot\Projects\space-shooter\.godot\mono\temp\obj\Debug\ref\SpaceShooter.dll

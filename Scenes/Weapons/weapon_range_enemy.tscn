@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://dahfoa38pb1jl"]
+
+[ext_resource type="Script" uid="uid://cdecaxsustvjn" path="res://Scripts/Weapons/WeaponBase.cs" id="1_cdn3h"]
+[ext_resource type="PackedScene" uid="uid://cknkvk4rnq2lu" path="res://Scenes/Weapons/Bullets/BulletEnemy.tscn" id="2_cdn3h"]
+
+[node name="Weapon_Range_Enemy" type="Node2D" node_paths=PackedStringArray("fireDelayTimer", "reloadTimer")]
+script = ExtResource("1_cdn3h")
+damageTypes = PackedStringArray("RangeBase")
+bulletDamage = 1.0
+fireRate = 0.5
+bulletTravelSpeed = 100.0
+maxAmmoCount = 6
+ammoCount = 6
+ammoUsage = 1
+fireDelayTimer = NodePath("FireDelayTimer")
+reloadTimer = NodePath("ReloadTimer")
+bulletPacked_1 = ExtResource("2_cdn3h")
+hasUIBar = false
+targetTypes = Array[StringName]([&"Player", &"Planet"])
+
+[node name="FireDelayTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="ReloadTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="timeout" from="ReloadTimer" to="." method="_on_reload_timer_timeout"]

@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://bty4omeqd07x8"]
+
+[ext_resource type="Script" uid="uid://cgpveqdb67giv" path="res://Scripts/PlanetHealthBar.cs" id="1_uebsn"]
+[ext_resource type="Texture2D" uid="uid://d22hrgmicsf4m" path="res://Assets/PlanetHealthBar2.png" id="3_jexd7"]
+
+[node name="PlanetHealthBar2" type="Node2D" node_paths=PackedStringArray("progressBar")]
+script = ExtResource("1_uebsn")
+progressBar = NodePath("TextureProgressBar")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="."]
+modulate = Color(1, 1, 1, 0.8)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+fill_mode = 3
+texture_progress = ExtResource("3_jexd7")

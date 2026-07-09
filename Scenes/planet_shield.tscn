@@ -1,0 +1,66 @@
+[gd_scene load_steps=8 format=3 uid="uid://dtocenvrqx8m"]
+
+[ext_resource type="Texture2D" uid="uid://b76hkciggi8om" path="res://Assets/PlanetShieldEmpty_Gray.png" id="1_o7rje"]
+[ext_resource type="Script" uid="uid://dfhhpukh1kkoa" path="res://Scripts/PlanetShield.cs" id="1_rusvx"]
+[ext_resource type="Texture2D" uid="uid://cp0nsns1bxh8e" path="res://Assets/PlanetShieldSmall.png" id="2_rusvx"]
+[ext_resource type="Script" uid="uid://dtxa1k3sxcxko" path="res://Scripts/DamagableComponent.cs" id="3_0t6y0"]
+[ext_resource type="Texture2D" uid="uid://cxjmovddautg6" path="res://Assets/PlayerRange.png" id="5_0t6y0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vg3yo"]
+radius = 89.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0xvpw"]
+radius = 21.0
+
+[node name="PlanetShield" type="Area2D" node_paths=PackedStringArray("shieldBar", "collisionShape", "damageNode", "shieldRefreshTimer") groups=["Planet"]]
+collision_mask = 3
+script = ExtResource("1_rusvx")
+shieldBar = NodePath("TextureProgressBar")
+collisionShape = NodePath("CollisionShape2D")
+damageNode = NodePath("DamagableComponent")
+shieldRefreshTimer = NodePath("ShieldRefreshTimer")
+
+[node name="DamagableComponent" type="Node2D" parent="." node_paths=PackedStringArray("Actor")]
+script = ExtResource("3_0t6y0")
+Actor = NodePath("..")
+health = 24
+validDamageTypes = PackedStringArray("RangeBase", "Melee", "Laser", "EnemyCollision")
+metadata/_custom_type_script = "uid://dtxa1k3sxcxko"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_vg3yo")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -102.0
+offset_top = -102.0
+offset_right = 102.0
+offset_bottom = 102.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 100.0
+fill_mode = 4
+texture_under = ExtResource("1_o7rje")
+texture_progress = ExtResource("2_rusvx")
+
+[node name="ShieldRefreshTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="PlayerRegenArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerRegenArea"]
+shape = SubResource("CircleShape2D_0xvpw")
+
+[node name="PlayerRange" type="Sprite2D" parent="."]
+visible = false
+scale = Vector2(0.34666666, 0.3466667)
+texture = ExtResource("5_0t6y0")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="ShieldRefreshTimer" to="." method="_on_shield_refresh_timer_timeout"]
+[connection signal="area_entered" from="PlayerRegenArea" to="." method="_on_player_regen_area_area_entered"]
+[connection signal="area_exited" from="PlayerRegenArea" to="." method="_on_player_regen_area_area_exited"]

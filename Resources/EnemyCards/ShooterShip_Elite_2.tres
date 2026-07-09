@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EnemyCard" load_steps=3 format=3 uid="uid://bgpl0ghddufya"]
+
+[ext_resource type="PackedScene" uid="uid://dvytmpsogc7u0" path="res://Scenes/Enemies/EnemyShooter/EnemyShooter_Elite_2.tscn" id="1_2r1w6"]
+[ext_resource type="Script" uid="uid://bp5oel6jbq367" path="res://Scripts/Enemies/EnemyDirector/EnemyCard.cs" id="2_nlycy"]
+
+[resource]
+script = ExtResource("2_nlycy")
+ShipScene = ExtResource("1_2r1w6")
+Weight = 18.0
+Cost = 20.0
+EliteUnits = null
+metadata/_custom_type_script = "uid://bp5oel6jbq367"

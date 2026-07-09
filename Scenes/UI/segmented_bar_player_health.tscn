@@ -1,0 +1,71 @@
+[gd_scene load_steps=10 format=3 uid="uid://b4sns780seu0v"]
+
+[ext_resource type="Script" uid="uid://vovnwiyubxer" path="res://Scripts/UI/SegmentedBar.cs" id="1_ooc5g"]
+[ext_resource type="Script" uid="uid://6s4qk3cfvn7e" path="res://addons/segmented_bar/examples/bar_interface.gd" id="2_i4x5a"]
+[ext_resource type="Texture2D" uid="uid://3prn7hf37xb0" path="res://Assets/ui/soundbarBackgroundYellow.png" id="3_m3omi"]
+[ext_resource type="Texture2D" uid="uid://difoo7xg05kd6" path="res://Assets/ui/soundbarBackgroundGray.png" id="4_pbrwx"]
+[ext_resource type="Script" uid="uid://bfpdgmweevwii" path="res://addons/segmented_bar/segmented_bar.gd" id="5_mkhov"]
+[ext_resource type="Texture2D" uid="uid://764dshn7kexj" path="res://Assets/ui/sound-bar-fill-segment-extra-large.png" id="6_eay7h"]
+
+[sub_resource type="Animation" id="Animation_3838c"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_lqewx"]
+resource_name = "Reloading"
+length = 5.0
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x4dnk"]
+_data = {
+&"RESET": SubResource("Animation_3838c"),
+&"Reloading": SubResource("Animation_lqewx")
+}
+
+[node name="PlayerHealthBar" type="Control" node_paths=PackedStringArray("gdSegmentBar", "animPlayer")]
+layout_mode = 3
+anchors_preset = 0
+offset_top = -25.5
+offset_right = 310.0
+offset_bottom = 25.5
+script = ExtResource("1_ooc5g")
+gdSegmentBar = NodePath("Bar/SegmentedBar")
+animPlayer = NodePath("AnimationPlayer")
+
+[node name="Bar" type="MarginContainer" parent="."]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 0
+offset_right = 763.74994
+offset_bottom = 124.0
+scale = Vector2(0.4, 0.4)
+script = ExtResource("2_i4x5a")
+metadata/_custom_type_script = "uid://6s4qk3cfvn7e"
+
+[node name="SoundbarBackgroundYellow" type="Sprite2D" parent="Bar"]
+visible = false
+modulate = Color(1, 1, 1, 0.5686275)
+position = Vector2(784.125, 62.000004)
+scale = Vector2(1.0330188, 1.1451613)
+texture = ExtResource("3_m3omi")
+
+[node name="TextureRect" type="TextureRect" parent="Bar"]
+layout_mode = 2
+texture = ExtResource("4_pbrwx")
+expand_mode = 1
+
+[node name="SegmentedBar" type="HBoxContainer" parent="Bar"]
+layout_mode = 2
+theme_override_constants/separation = -18
+script = ExtResource("5_mkhov")
+foreground_color = Color(0.99999994, 0.174173, 0.12721556, 1)
+max_value = 12.0
+value = 12.0
+segment_texture = ExtResource("6_eay7h")
+total_segments = 12
+seperation = -18
+metadata/_custom_type_script = "uid://bfpdgmweevwii"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_x4dnk")
+}
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

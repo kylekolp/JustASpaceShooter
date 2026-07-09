@@ -1,0 +1,158 @@
+[gd_scene load_steps=12 format=3 uid="uid://cnohoq4lgd3hc"]
+
+[ext_resource type="Script" uid="uid://b66iuxkj2cspq" path="res://Scripts/Menu/MainMenu.cs" id="1_35riq"]
+[ext_resource type="Texture2D" uid="uid://cyhfwc8otbqxw" path="res://Assets/SpaceBackground.png" id="1_a2ivp"]
+[ext_resource type="FontFile" uid="uid://cdexfqdxr8jnf" path="res://Resources/Fonts/spaceboy/SPACEBOY.TTF" id="2_mj0i0"]
+[ext_resource type="AudioStream" uid="uid://b7f27d0trmu50" path="res://Assets/Audio/Music/Jammin_Bread.mp3" id="4_p4pvn"]
+[ext_resource type="PackedScene" uid="uid://dt3kq00ygoibm" path="res://Scenes/Menu/OptionsPanel.tscn" id="4_rsxkb"]
+[ext_resource type="Script" uid="uid://3ici0chcxs2b" path="res://Scripts/Audio/MusicAudioControl.cs" id="5_s3ie0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a2ivp"]
+texture = ExtResource("1_a2ivp")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ro0kb"]
+bg_color = Color(18.892157, 18.892157, 18.892157, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mj0i0"]
+bg_color = Color(0.35906905, 0.35906908, 0.35906896, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_35riq"]
+bg_color = Color(0.7413847, 0.7413847, 0.7413844, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mj0i0"]
+
+[node name="MainMenu" type="Control" node_paths=PackedStringArray("mainButtons", "optionsPanel")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_35riq")
+mainButtons = NodePath("MainMenuButtons")
+optionsPanel = NodePath("OptionsPanel")
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_a2ivp")
+
+[node name="MainMenuButtons" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -273.08472
+offset_top = -145.0
+offset_right = 273.08472
+offset_bottom = 241.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 44
+
+[node name="StartGameButton" type="Button" parent="MainMenuButtons"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_ro0kb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mj0i0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_35riq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_mj0i0")
+text = "Start Game"
+
+[node name="OptionsButton" type="Button" parent="MainMenuButtons"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_ro0kb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mj0i0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_35riq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_mj0i0")
+text = "Options"
+
+[node name="QuitGameButton" type="Button" parent="MainMenuButtons"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_ro0kb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mj0i0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_35riq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_mj0i0")
+text = "Quit"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -440.5
+offset_top = -369.0
+offset_right = 440.5
+offset_bottom = -270.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.9019608, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.28485027, 0.28485027, 0.28485027, 1)
+theme_override_constants/shadow_offset_x = -5
+theme_override_constants/shadow_offset_y = 10
+theme_override_fonts/font = ExtResource("2_mj0i0")
+theme_override_font_sizes/font_size = 96
+text = "Space Game"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OptionsPanel" parent="." node_paths=PackedStringArray("musicAudioControl", "parentMenuButtons") instance=ExtResource("4_rsxkb")]
+layout_mode = 1
+offset_top = -382.0
+offset_bottom = 382.0
+musicAudioControl = NodePath("../MusicAudioControl")
+parentMenuButtons = NodePath("../MainMenuButtons")
+
+[node name="MusicAudioControl" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_p4pvn")
+autoplay = true
+bus = &"Music"
+script = ExtResource("5_s3ie0")
+audioBusName = "Music"
+
+[connection signal="pressed" from="MainMenuButtons/StartGameButton" to="." method="_on_start_game_button_pressed"]
+[connection signal="pressed" from="MainMenuButtons/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="MainMenuButtons/QuitGameButton" to="." method="_on_quit_game_button_pressed"]

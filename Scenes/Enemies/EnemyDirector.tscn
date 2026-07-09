@@ -1,0 +1,22 @@
+[gd_scene load_steps=7 format=3 uid="uid://ddg1hnj4f0gmw"]
+
+[ext_resource type="Script" uid="uid://byba8kmk1va4t" path="res://Scripts/Enemies/EnemyDirector/EnemyDirector.cs" id="1_ah25m"]
+[ext_resource type="PackedScene" uid="uid://xugfh8ydygsv" path="res://Scenes/Enemies/EnemySpawner.tscn" id="1_xv52n"]
+[ext_resource type="Resource" uid="uid://boea5lkxeetn7" path="res://Resources/EnemyCards/StandardShip.tres" id="2_27vrd"]
+[ext_resource type="Resource" uid="uid://c2prq46gtberr" path="res://Resources/EnemyCards/SpikeShip.tres" id="3_ak03f"]
+[ext_resource type="Resource" uid="uid://dt8kod8m1r65n" path="res://Resources/EnemyCards/ShieldShip.tres" id="4_j4d66"]
+[ext_resource type="Resource" uid="uid://2em6ab8dc5ku" path="res://Resources/EnemyCards/ShooterShip.tres" id="5_bx0m7"]
+
+[node name="EnemyDirector" type="Node2D" node_paths=PackedStringArray("enemySpawnTimer", "spawner")]
+script = ExtResource("1_ah25m")
+enemySpawnTimer = NodePath("EnemySpawnTimer")
+allCards = Array[Object]([ExtResource("2_27vrd"), ExtResource("3_ak03f"), ExtResource("4_j4d66"), ExtResource("5_bx0m7")])
+spawner = NodePath("EnemySpawner")
+
+[node name="EnemySpawner" parent="." instance=ExtResource("1_xv52n")]
+
+[node name="EnemySpawnTimer" type="Timer" parent="."]
+wait_time = 4.0
+one_shot = true
+
+[connection signal="timeout" from="EnemySpawnTimer" to="." method="_on_enemy_spawn_timer_timeout"]

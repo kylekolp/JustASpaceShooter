@@ -1,0 +1,128 @@
+[gd_scene load_steps=9 format=3 uid="uid://bi0u148ebsrsc"]
+
+[ext_resource type="Texture2D" uid="uid://y8f8mxpjc6kt" path="res://Assets/Planet.png" id="1_r86au"]
+[ext_resource type="Script" uid="uid://ccu0ipytfh1pr" path="res://Scripts/Planet.cs" id="1_umgws"]
+[ext_resource type="Script" uid="uid://dtxa1k3sxcxko" path="res://Scripts/DamagableComponent.cs" id="4_aogve"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_umgws"]
+radius = 56.32051
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r86au"]
+radius = 183.01093
+
+[sub_resource type="Animation" id="Animation_r86au"]
+resource_name = "Damage"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlanetSprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(1, 0.82133716, 0.7946323, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlanetSprite:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 2, 2, 2, 2, 2, 2, 2, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.00011698497, 0, 0, 0, 3.04, -0.004854803, -0.50666666, 0, 0, -2.96, -0.004971788, 1, 0, 0, 3.21, -0.00508741, -1.0283334, 0, 0, -3.67, -0.0049717887, 1.1466668, 0, 0, 4.255, -0.0033819713, -1.3208333, 0, 0, -3.53, -0.0032374437, 1.2975, 0, 0, 0, -0.0033792183, -0.5883333, 0, 0),
+"times": PackedFloat32Array(0, 0.0007019098, 0.029830726, 0.05966145, 0.09018591, 0.12001664, 0.14030847, 0.15973313, 0.18000844)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlanetSprite:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 2, 2, 2, 2, 2, 2, 2, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.00011698497, 0, 0, 0, -0.345, -0.004854803, 0.057500005, 0, 0, 0.645, -0.004971788, -0.165, 0, 0, -0.35, -0.00508741, 0.16583334, 0, 0, 0.68, -0.0049717887, -0.17166667, 0, 0, 0.02, -0.0033819713, -0.17250001, 0, 0, 0.95, -0.0032374437, -0.155, 0, 0, 0, -0.0033792183, 0.15833333, 0, 0),
+"times": PackedFloat32Array(0, 0.0007019098, 0.029830726, 0.05966145, 0.09018591, 0.12001664, 0.14030847, 0.15973313, 0.18000844)
+}
+
+[sub_resource type="Animation" id="Animation_aogve"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlanetSprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlanetSprite:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlanetSprite:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_umgws"]
+_data = {
+&"Damage": SubResource("Animation_r86au"),
+&"RESET": SubResource("Animation_aogve")
+}
+
+[node name="Planet" type="Area2D" node_paths=PackedStringArray("damageNode", "animPlayer") groups=["Planet"]]
+collision_mask = 3
+script = ExtResource("1_umgws")
+damageNode = NodePath("DamagableComponent")
+animPlayer = NodePath("AnimationPlayer")
+
+[node name="PlanetSprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_r86au")
+
+[node name="CollisionShape_Planet" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("CircleShape2D_umgws")
+
+[node name="DamagableComponent" type="Node2D" parent="." node_paths=PackedStringArray("Actor")]
+script = ExtResource("4_aogve")
+Actor = NodePath("..")
+health = 40
+validDamageTypes = PackedStringArray("RangeBase", "Melee", "Laser", "EnemyCollision")
+metadata/_custom_type_script = "uid://dtxa1k3sxcxko"
+
+[node name="PlanetAttackRange" type="Area2D" parent="."]
+visible = false
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlanetAttackRange"]
+shape = SubResource("CircleShape2D_r86au")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_umgws")
+}
+speed_scale = 0.75
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="PlanetAttackRange" to="." method="_on_planet_attack_range_body_entered"]
